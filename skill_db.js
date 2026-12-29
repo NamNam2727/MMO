@@ -28,13 +28,10 @@ window.SKILL_EFFECT_DB = {
         suffix: '%',
         allowNegative: false
     },
-    'ice': {
-        name: '氷属性',
-        showSign: false,
-        suffix: '',
-        allowNegative: false,
-        isValueHidden: true
-    }
+    'ice': { name: '氷属性', showSign: false, suffix: '', allowNegative: false, isValueHidden: true },
+    'fire': { name: '火属性', showSign: false, suffix: '', allowNegative: false, isValueHidden: true },
+    'lightning': { name: '雷属性', showSign: false, suffix: '', allowNegative: false, isValueHidden: true },
+    'wind': { name: '風属性', showSign: false, suffix: '', allowNegative: false, isValueHidden: true }
 };
 
 // --- 共通のテキスト自動フォーマット関数 ---

@@ -450,11 +450,11 @@
                         effLogs.push(typeof window.getEffectText === 'function' ? window.getEffectText(eff) : `攻撃倍率${eff.value > 0 ? '+' : ''}${eff.value}%`);
                     } else if (eff.type === 'range_up' || eff.type === 'area_up') {
                         effLogs.push(typeof window.getEffectText === 'function' ? window.getEffectText(eff) : `${eff.type}+${eff.value}`);
-                    } else if (eff.type === 'ice') {
+                    } else if (['fire','ice','lightning','wind'].includes(eff.type)) {
                         hasBuff = true;
-                        invalidateOldBuffs('ice');
-                        newBuff.effects.push({ type: 'ice', value: freezeTime, isActive: true });
-                        effLogs.push(`氷属性付与＆凍結無効化`);
+                        invalidateOldBuffs(eff.type);
+                        newBuff.effects.push({ type: eff.type, value: freezeTime, isActive: true });
+                        effLogs.push(`${window.transElement[eff.type]}属性付与＆無効化`);
                     } else if (eff.type === 'heal') {
                         let healAmount = t.maxHp * (eff.value / 100); 
                         t.hp = Math.min(t.maxHp, t.hp + healAmount); 
@@ -470,9 +470,9 @@
             } else {
                 effects.forEach(eff => {
                     if (eff.type === 'atk_up') damageMultiplier += (eff.value / 100); 
-                    else if (eff.type === 'ice') {
-                        if (typeof window.applyElementEffect === 'function') window.applyElementEffect(window.player, t, 'ice', { duration: freezeTime }); 
-                        effLogs.push(`凍結`); 
+                    else if (['fire','ice','lightning','wind'].includes(eff.type)) {
+                        if (typeof window.applyElementEffect === 'function') window.applyElementEffect(window.player, t, eff.type, { duration: freezeTime });
+                        effLogs.push(window.transElement[eff.type]);
                     }
                 });
 
@@ -515,16 +515,16 @@
             
             if (window.player && window.player.activeBuffs) {
                 let totalAtkUp = 0;
-                let hasIceEnchant = false;
+                let enchantElement = null;
                 let iceDuration = 0;
 
                 window.player.activeBuffs.forEach(buff => {
                     buff.effects.forEach(e => {
                         if (e.isActive) {
                             if (e.type === 'atk_up') totalAtkUp += e.value;
-                            if (e.type === 'ice') {
-                                hasIceEnchant = true;
-                                iceDuration = e.value; 
+                            if (['fire','ice','lightning','wind'].includes(e.type)) {
+                                enchantElement = e.type;
+                                iceDuration = e.value;
                             }
                         }
                     });
@@ -536,10 +536,10 @@
                     if (window.player.matk !== undefined) window.player.matk = Math.floor(window.player.matk * multiplier);
                 }
 
-                if (hasIceEnchant) {
+                if (enchantElement) {
                     if (!window.player.equipped.weapon) window.player.equipped.weapon = { dummy: true };
                     window.player._origElement = window.player.equipped.weapon.element;
-                    window.player.equipped.weapon.element = 'ice';
+                    window.player.equipped.weapon.element = enchantElement;
                     window.player.equipped.weapon.elementParams = { duration: iceDuration };
                 } else {
                     if (window.player.equipped.weapon && window.player.equipped.weapon.dummy) window.player.equipped.weapon = null;
@@ -555,15 +555,15 @@
 
         const origApplyElementEffect = window.applyElementEffect;
         window.applyElementEffect = function(attacker, target, element, params, skillId) {
-            let hasIceImmune = false;
+            let hasImmune = false;
             if (target.id === 'p1' && target.activeBuffs) {
                 target.activeBuffs.forEach(b => {
                     b.effects.forEach(e => {
-                        if (e.type === 'ice' && e.isActive) hasIceImmune = true;
+                        if (e.type === element && e.isActive) hasImmune = true;
                     });
                 });
             }
-            if (hasIceImmune && element === 'ice') return;
+            if (hasImmune) return;
             if (origApplyElementEffect) origApplyElementEffect(attacker, target, element, params, skillId);
         };
     }

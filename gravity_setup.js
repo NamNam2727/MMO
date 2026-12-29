@@ -3,7 +3,7 @@
 // タイトル画面、マッチングUI、Gravity SDKの初期化ロジック
 // =========================================
 
-document.addEventListener('DOMContentLoaded', async () => {
+async function initGravitySetup() {
 
     const topExclusionHeight = window.innerHeight >= 812 ? 98 : 74;
     const pWidget = document.getElementById('playerWidget');
@@ -74,6 +74,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     function fallbackToLocalMode() {
         State.isLocalMode = true;
+        if (!window.AgentSDK) window.AgentSDK = {};
         const dummyUserId = Math.floor(Math.random() * 10000);
         State.userInfo = { name: 'Guest_' + dummyUserId, user_id: dummyUserId, portrait: '' };
         
@@ -209,11 +210,20 @@ document.addEventListener('DOMContentLoaded', async () => {
         // ==============================================================
         const script = document.createElement('script');
         // ※キャッシュ回避のクエリパラメータ付きで読み込み
-        script.src = "https://namnam2727.github.io/MMO/loader.js?v=" + new Date().getTime();
+        script.src = (window.GAME_BASE_URL || 'https://namnam2727.github.io/MMO/') + "loader.js?v=" + new Date().getTime();
         script.crossOrigin = "anonymous";
+        script.onerror = () => {
+            if (typeof window.addLog === 'function') window.addLog("<span class='color-sys'>読み込みに失敗しました。通信環境を確認してね。</span>", 'sys');
+        };
         document.body.appendChild(script);
     }
 
     // 処理開始
     initSDK();
-});
+}
+
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initGravitySetup);
+} else {
+    initGravitySetup();
+}

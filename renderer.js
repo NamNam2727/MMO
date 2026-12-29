@@ -7,6 +7,17 @@ window.GameRenderer = (function() {
     
     // --- 内部ヘルパー関数 ---
 
+    // 画像の縦横比を保って、足元を中心に描く
+    function drawSprite(ctx, img, x, y, radius) {
+        const h = radius * 3.2;
+        const w = h * img.naturalWidth / img.naturalHeight;
+        ctx.save();
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = 'high';
+        ctx.drawImage(img, x - w / 2, y + radius - h, w, h);
+        ctx.restore();
+    }
+
     function drawStatusIcons(entity, ctx) {
         if (!entity.effects || entity.effects.length === 0) return;
         const icons = { 'fire':'🔥', 'ice':'🧊', 'lightning':'⚡️', 'wind':'🌪️' };
@@ -287,11 +298,7 @@ window.GameRenderer = (function() {
                     }
 
                     if (npc.image && npc.image.complete && npc.image.naturalWidth > 0) {
-                        ctx.save();
-                        ctx.imageSmoothingEnabled = true;
-                        ctx.imageSmoothingQuality = 'high';
-                        ctx.drawImage(npc.image, npc.x - npc.radius, npc.y - npc.radius, npc.radius * 2, npc.radius * 2);
-                        ctx.restore();
+                        drawSprite(ctx, npc.image, npc.x, npc.y, npc.radius);
                     } else {
                         ctx.beginPath(); ctx.arc(npc.x, npc.y, npc.radius, 0, Math.PI * 2);
                         ctx.fillStyle = npc.color || '#ffffff'; ctx.fill();
@@ -311,7 +318,7 @@ window.GameRenderer = (function() {
                     // 会話可能アイコンのフワフワアニメーション
                     const bounce = Math.sin(performance.now() / 200) * 3;
                     ctx.font = '16px sans-serif';
-                    ctx.fillText('💬', npc.x, npc.y - npc.radius - 20 + bounce);
+                    ctx.fillText('💬', npc.x, npc.y - npc.radius * 2.2 - 14 + bounce);
                 }
             }
 
@@ -327,11 +334,7 @@ window.GameRenderer = (function() {
                 }
 
                 if (enemy.image && enemy.image.complete && enemy.image.naturalWidth > 0) {
-                    ctx.save();
-                    ctx.imageSmoothingEnabled = true;
-                    ctx.imageSmoothingQuality = 'high';
-                    ctx.drawImage(enemy.image, enemy.x - enemy.radius, enemy.y - enemy.radius, enemy.radius * 2, enemy.radius * 2);
-                    ctx.restore();
+                    drawSprite(ctx, enemy.image, enemy.x, enemy.y, enemy.radius);
                 } else {
                     ctx.beginPath(); ctx.arc(enemy.x, enemy.y, enemy.radius, 0, Math.PI * 2);
                     ctx.fillStyle = enemy.color; ctx.fill();
@@ -368,8 +371,8 @@ window.GameRenderer = (function() {
 
                 if (enemy.hp < enemy.maxHp) {
                     const hpWidth = 40; const hpHeight = 5; const hpRatio = enemy.hp / enemy.maxHp;
-                    ctx.fillStyle = 'black'; ctx.fillRect(enemy.x - hpWidth / 2, enemy.y - enemy.radius - 15, hpWidth, hpHeight);
-                    ctx.fillStyle = 'red'; ctx.fillRect(enemy.x - hpWidth / 2, enemy.y - enemy.radius - 15, hpWidth * hpRatio, hpHeight);
+                    ctx.fillStyle = 'black'; ctx.fillRect(enemy.x - hpWidth / 2, enemy.y - enemy.radius * 2.2 - 12, hpWidth, hpHeight);
+                    ctx.fillStyle = 'red'; ctx.fillRect(enemy.x - hpWidth / 2, enemy.y - enemy.radius * 2.2 - 12, hpWidth * hpRatio, hpHeight);
                 }
             }
 

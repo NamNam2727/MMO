@@ -266,7 +266,7 @@ window.spawnEnemy = function(enemyId, level, spawnX, spawnY) {
     let imgObj = null;
     if (base.imageUrl) {
         imgObj = new Image();
-        const baseURL = (window.MapManager && window.MapManager.baseURL) ? window.MapManager.baseURL : 'https://namnam2727.github.io/MMO/';
+        const baseURL = (window.MapManager && window.MapManager.baseURL) ? window.MapManager.baseURL : (window.GAME_BASE_URL || 'https://namnam2727.github.io/MMO/');
         imgObj.src = baseURL + base.imageUrl;
     }
 
@@ -339,7 +339,7 @@ window.updateEnemies = function(dt) {
                                 uid: Date.now() + Math.random(), id: baseItem.id, type: baseItem.type, equipSlot: baseItem.equipSlot, 
                                 name: baseItem.name, rarity: baseItem.rarity, color: baseItem.color, desc: baseItem.desc, 
                                 stats: baseItem.stats, resists: baseItem.resists, element: baseItem.element, elementParams: baseItem.elementParams, 
-                                restore: baseItem.restore, maxStack: baseItem.maxStack, count: 1, 
+                                restorePercent: baseItem.restorePercent, restoreMpPercent: baseItem.restoreMpPercent, maxStack: baseItem.maxStack, count: 1, 
                                 x: e.x, y: e.y, radius: 8, ownerId: ownerId, lifeTime: 0 
                             });
                         }

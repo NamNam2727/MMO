@@ -151,8 +151,11 @@ window.initInventoryUI = function() {
                     if (typeof window.addLog === 'function') window.addLog(`<span class='color-sys'>まだ使用できません。</span>`, 'sys');
                     return;
                 }
-                if (item.restore) {
-                    window.player.hp = Math.min(window.player.maxHp, window.player.hp + item.restore);
+                if (item.restorePercent) {
+                    window.player.hp = Math.min(window.player.maxHp, window.player.hp + window.player.maxHp * item.restorePercent / 100);
+                }
+                if (item.restoreMpPercent) {
+                    window.player.mp = Math.min(window.player.maxMp, window.player.mp + window.player.maxMp * item.restoreMpPercent / 100);
                 }
                 if (typeof window.updateWidgetUI === 'function') window.updateWidgetUI();
                 
@@ -390,7 +393,7 @@ window.executeDropLogic = function(item, tabData, idx, count) {
         element: item.element, 
         elementParams: item.elementParams, 
         resists: item.resists, 
-        restore: item.restore, 
+        restorePercent: item.restorePercent, restoreMpPercent: item.restoreMpPercent, 
         maxStack: item.maxStack, 
         count: count, 
         x: window.player.x, 

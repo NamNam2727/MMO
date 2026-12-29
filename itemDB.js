@@ -63,7 +63,12 @@ window.ITEM_DB = {
     // --- 消費・素材 ---
     'hp_potion': { 
         id: 'hp_potion', type: 'consume', name: 'HP回復ポーション', 
-        rarity: 'Common', maxStack: 99, color: '#00ff00', desc: 'HPを30%回復する。', restore: 30, price: 50 
+        rarity: 'Common', maxStack: 99, color: '#00ff00', desc: 'HPを最大値の30%回復する。', restorePercent: 30, price: 50 
+    },
+
+    'mp_potion': {
+        id: 'mp_potion', type: 'consume', name: 'MP回復ポーション',
+        rarity: 'Common', maxStack: 99, color: '#4488ff', desc: 'MPを最大値の30%回復する。', restoreMpPercent: 30, price: 50
     },
 
     // ==========================================
@@ -136,6 +141,34 @@ window.ITEM_DB = {
     'grime_jelly': { 
         id: 'grime_jelly', type: 'etc', name: 'グライムゼリー', rarity: 'Common', maxStack: 99, color: '#33ccff', 
         materialData: { cost: 1, dependency: 'int', effects: [{type: 'heal', value: 5}] }, price: 30 
+    },
+    'mushroom_cap': {
+        id: 'mushroom_cap', type: 'etc', name: 'ねむりキノコの傘', rarity: 'Common', maxStack: 99, color: '#ff6655',
+        materialData: { cost: 2, dependency: 'int', effects: [{type: 'heal', value: 10}] }, price: 80
+    },
+    'bat_wing': {
+        id: 'bat_wing', type: 'etc', name: 'コウモリの羽', rarity: 'Common', maxStack: 99, color: '#aa77dd',
+        materialData: { cost: 2, effects: [{type: 'range_up', value: 3}] }, price: 90
+    },
+    'crystal_shard': {
+        id: 'crystal_shard', type: 'etc', name: '星屑の結晶片', rarity: 'Rare', maxStack: 99, color: '#66ccff',
+        materialData: { cost: 5, effects: [{type: 'atk_up', value: 15}] }, price: 500
+    },
+    'gear_part': {
+        id: 'gear_part', type: 'etc', name: '歯車パーツ', rarity: 'Uncommon', maxStack: 99, color: '#ffcc33',
+        materialData: { cost: 4, effects: [{type: 'lightning', value: 1}] }, price: 350
+    },
+    'magma_stone': {
+        id: 'magma_stone', type: 'etc', name: 'マグマ石', rarity: 'Uncommon', maxStack: 99, color: '#ff5522',
+        materialData: { cost: 4, effects: [{type: 'fire', value: 1}] }, price: 450
+    },
+    'wind_feather': {
+        id: 'wind_feather', type: 'etc', name: '疾風の羽根', rarity: 'Rare', maxStack: 99, color: '#33ccaa',
+        materialData: { cost: 4, effects: [{type: 'wind', value: 1}] }, price: 600
+    },
+    'ice_crystal': {
+        id: 'ice_crystal', type: 'etc', name: '氷の結晶', rarity: 'Rare', maxStack: 99, color: '#aaddff',
+        materialData: { cost: 4, effects: [{type: 'ice', value: 1}] }, price: 800
     }
 };
 

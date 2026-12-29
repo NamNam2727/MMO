@@ -84,12 +84,13 @@ window.showAreaSelectUI = function(eventDef) {
         document.getElementById('ui-layer').appendChild(ui);
     }
     
+    const isOpen = !!(window.MapManager && window.MapManager.mapList[eventDef.targetMap]);
     ui.innerHTML = `
         <div style="font-size: 20px; font-weight: bold; margin-bottom: 10px; color: #00ffff;">${eventDef.name || '不明なエリア'}</div>
         <div style="font-size: 13px; line-height: 1.5; color: #ddd; margin-bottom: 25px;">${eventDef.description || 'このエリアにはまだ入れません。'}</div>
         <div style="display: flex; justify-content: space-around; gap: 10px;">
-            <button id="btnAreaEnter" style="flex: 1; padding: 12px; background-color: #e94560; color: white; border: none; border-radius: 6px; font-weight: bold; cursor: pointer; box-shadow: 0 4px 6px rgba(0,0,0,0.3);">進入する</button>
-            <button id="btnAreaCancel" style="flex: 1; padding: 12px; background-color: #555; color: white; border: none; border-radius: 6px; font-weight: bold; cursor: pointer; box-shadow: 0 4px 6px rgba(0,0,0,0.3);">やめる</button>
+            ${isOpen ? '<button id="btnAreaEnter" style="flex: 1; padding: 12px; background-color: #e94560; color: white; border: none; border-radius: 6px; font-weight: bold; cursor: pointer; box-shadow: 0 4px 6px rgba(0,0,0,0.3);">進入する</button>' : ''}
+            <button id="btnAreaCancel" style="flex: 1; padding: 12px; background-color: #555; color: white; border: none; border-radius: 6px; font-weight: bold; cursor: pointer; box-shadow: 0 4px 6px rgba(0,0,0,0.3);">${isOpen ? 'やめる' : 'とじる'}</button>
         </div>
     `;
     
@@ -101,7 +102,8 @@ window.showAreaSelectUI = function(eventDef) {
         ui.style.display = 'none';
     });
     
-    document.getElementById('btnAreaEnter').addEventListener('pointerdown', (e) => {
+    const btnEnter = document.getElementById('btnAreaEnter');
+    if (btnEnter) btnEnter.addEventListener('pointerdown', (e) => {
         e.stopPropagation();
         ui.style.display = 'none';
         if (window.MapManager && eventDef.targetMap) {

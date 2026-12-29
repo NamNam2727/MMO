@@ -4,7 +4,7 @@
 // =========================================================
 
 window.MapManager = {
-    baseURL: 'https://namnam2727.github.io/MMO/',
+    baseURL: window.GAME_BASE_URL || 'https://namnam2727.github.io/MMO/',
     
     currentMapId: null,
     
@@ -28,14 +28,30 @@ window.MapManager = {
         'plains_map2': {
             name: 'グライム平原 その2',
             scriptUrl: 'maps/plains/map2.js'
-        }
+        },
+        'forest': {
+            name: 'ささやきの森',
+            scriptUrl: 'maps/forest/data.js'
+        },
+        'cave': {
+            name: '星屑の洞窟',
+            scriptUrl: 'maps/cave/data.js'
+        },
+        'factory': { name: '機械都市', scriptUrl: 'maps/factory/data.js' },
+        'volcano': { name: '火山地帯', scriptUrl: 'maps/volcano/data.js' },
+        'canyon': { name: '岩塔の峡谷', scriptUrl: 'maps/canyon/data.js' },
+        'snow': { name: '雪山', scriptUrl: 'maps/snow/data.js' }
     },
 
     mapDataStore: {},
 
     changeMap: function(mapId, targetEventId) {
         if (!this.mapList[mapId]) {
-            if (typeof window.addLog === 'function') window.addLog("<span class='color-sys'>システムエラー: 存在しないマップです。</span>", 'sys');
+            const now = performance.now();
+            if (!this._lastUnopenedMsg || now - this._lastUnopenedMsg > 3000) {
+                this._lastUnopenedMsg = now;
+                if (typeof window.addLog === 'function') window.addLog("<span class='color-sys'>そのエリアはまだ開放されていないよ。</span>", 'sys');
+            }
             return;
         }
 
@@ -86,7 +102,7 @@ window.MapManager = {
                 console.error("背景画像の読み込みに失敗しました:", data.bgImage);
                 this.setupMap(mapId, targetEventId, null);
             };
-            img.src = data.bgImage;
+            img.src = /^https?:/.test(data.bgImage) ? data.bgImage : this.baseURL + data.bgImage;
         } else {
             this.setupMap(mapId, targetEventId, null);
         }

@@ -13,7 +13,7 @@ window.scSwipeActive = false;
 
 window.initShortcutUI = function() {
     if (!window.player) return;
-    if (!window.player.shortcuts) window.player.shortcuts = Array(30).fill(null);
+    if (!window.player.shortcuts) window.player.shortcuts = Array(100).fill(null);
 
     const scViewport = document.getElementById('shortcutViewport');
     const scTrack = document.getElementById('shortcutTrack');
@@ -390,8 +390,9 @@ window.handleShortcutTap = function(scData, globalIdx) {
             return;
         }
 
-        if (actualItem.restore) {
-            window.player.hp = Math.min(window.player.maxHp, window.player.hp + actualItem.restore);
+        if (actualItem.restorePercent || actualItem.restoreMpPercent) {
+            if (actualItem.restorePercent) window.player.hp = Math.min(window.player.maxHp, window.player.hp + window.player.maxHp * actualItem.restorePercent / 100);
+            if (actualItem.restoreMpPercent) window.player.mp = Math.min(window.player.maxMp, window.player.mp + window.player.maxMp * actualItem.restoreMpPercent / 100);
         }
         if (typeof window.updateWidgetUI === 'function') window.updateWidgetUI();
         

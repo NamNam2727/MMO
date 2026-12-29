@@ -18,7 +18,7 @@
         let imgObj = null;
         if (base.imageUrl) {
             imgObj = new Image();
-            const baseURL = (window.MapManager && window.MapManager.baseURL) ? window.MapManager.baseURL : 'https://namnam2727.github.io/MMO/';
+            const baseURL = (window.MapManager && window.MapManager.baseURL) ? window.MapManager.baseURL : (window.GAME_BASE_URL || 'https://namnam2727.github.io/MMO/');
             imgObj.src = baseURL + base.imageUrl;
         }
 
