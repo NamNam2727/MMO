@@ -16,7 +16,7 @@ window.CloudSave = (function() {
 
     function userKey() {
         const st = window.GameState;
-        if (!st || st.isLocalMode || !st.userInfo || st.userInfo.user_id === undefined) return null;
+        if (!st || st.isLocalMode || !st.userInfo || !st.userInfo.user_id) return null;
         return 'mmo:' + st.userInfo.user_id;
     }
 

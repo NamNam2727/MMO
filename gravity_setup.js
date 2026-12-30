@@ -40,7 +40,8 @@ async function initGravitySetup() {
             const result = await Promise.race([ window.AgentSDK.user.getMyUserInfo(), timeoutPromise ]);
             if (result === 'TIMEOUT') {
                 fallbackToLocalMode();
-            } else if (result && result.errno === 0) {
+            } else if (result && result.errno === 0 && result.data && result.data.user_id) {
+                // ブラウザのシェアページでは user_id:0 のダミーが返るのでGRAVITY内扱いしない
                 State.userInfo = result.data;
                 
                 const pIcon = document.getElementById('playerIcon');
